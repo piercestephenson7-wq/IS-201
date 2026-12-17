@@ -1,0 +1,181 @@
+/* Base page styles: custom background color, font family, and font color */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121820;
+  color: #e6edf3;
+  line-height: 1.6;
+}
+
+/* Div 1: Top navigation bar */
+.header-bar {
+  background-color: #1b2430;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #f59e0b;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f59e0b;
+}
+
+.nav-links a {
+  color: #e6edf3;
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: #f59e0b;
+}
+
+.nav-links .highlight-link {
+  color: #121820;
+  background-color: #f59e0b;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.nav-links .highlight-link:hover {
+  background-color: #fbbf24;
+  color: #121820;
+}
+
+/* Div 2: Hero banner block */
+.hero-box {
+  max-width: 900px;
+  margin: 40px auto 24px auto;
+  padding: 40px 30px;
+  text-align: center;
+  background-color: #1b2430;
+  border-radius: 12px;
+  border: 1px solid #2d3b4e;
+}
+
+.hero-box h1 {
+  font-size: 2.4rem;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.hero-box p {
+  font-size: 1.1rem;
+  color: #c9d1d9;
+  max-width: 680px;
+  margin: 0 auto 24px auto;
+}
+
+.anchor-btn {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: #121820;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.anchor-btn:hover {
+  background-color: #fbbf24;
+}
+
+/* Div 3: Reusable content card block */
+.content-card {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 32px;
+  background-color: #1b2430;
+  border-radius: 12px;
+  border: 1px solid #2d3b4e;
+}
+
+.content-card h2 {
+  color: #f59e0b;
+  margin-top: 0;
+  border-bottom: 1px solid #2d3b4e;
+  padding-bottom: 8px;
+}
+
+.split-list {
+  padding-left: 22px;
+}
+
+.split-list > li {
+  margin-bottom: 16px;
+}
+
+.split-list ul {
+  margin-top: 6px;
+  color: #cbd5e1;
+}
+
+.image-wrapper {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.gym-photo {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #2d3b4e;
+}
+
+.caption {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* Responsive YouTube embed wrapper */
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tableau-wrapper {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+/* Footer block */
+.footer-bar {
+  text-align: center;
+  padding: 24px;
+  margin-top: 40px;
+  background-color: #0d1117;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.footer-bar a {
+  color: #f59e0b;
+  text-decoration: none;
+}

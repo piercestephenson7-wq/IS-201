@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Wordle | Gym 5-Letter Word Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121820;
+      color: #e6edf3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2d3b4e;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: #f59e0b;
+    }
+    .top-bar a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .top-bar a:hover {
+      color: #f59e0b;
+    }
+    .subtitle {
+      margin: 0 0 16px 0;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .message {
+      min-height: 28px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #fbbf24;
+      text-align: center;
+    }
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .tile {
+      width: 56px;
+      height: 56px;
+      border: 2px solid #3b4b61;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 4px;
+      user-select: none;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .tile.filled {
+      border-color: #64748b;
+    }
+    .tile.correct {
+      background-color: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    .tile.present {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+    .tile.absent {
+      background-color: #334155;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    .keyboard {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .key-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+    .key {
+      background-color: #273444;
+      color: #f8fafc;
+      border: none;
+      border-radius: 5px;
+      padding: 13px 0;
+      flex: 1;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      text-transform: uppercase;
+    }
+    .key.wide {
+      flex: 1.6;
+      font-size: 0.78rem;
+    }
+    .key.correct { background-color: #16a34a; }
+    .key.present { background-color: #d97706; }
+    .key.absent { background-color: #1e293b; color: #64748b; }
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      background-color: #f59e0b;
+      color: #121820;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #fbbf24;
+    }
+    .stats {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <h1>IRON WORDLE</h1>
+    <a href="scratch.html">&larr; Back to Scratch Page</a>
+  </div>
+
+  <p class="subtitle">Guess the 5-letter gym &amp; lifting word in 6 tries.</p>
+  <div id="message" class="message"></div>
+  <div id="board" class="board"></div>
+  <div id="keyboard" class="keyboard"></div>
+
+  <div class="controls">
+    <button id="resetBtn" class="btn">New Word</button>
+    <span id="stats" class="stats">Wins: 0 | Streak: 0</span>
+  </div>
+
+  <script>
+    const WORD_BANK = [
+      "SQUAT", "BENCH", "PRESS", "CURLS", "PULLS",
+      "LUNGE", "PLANK", "SHRUG", "GAINS", "SWEAT",
+      "POWER", "BARES", "LIFTS", "COREA", "GRIPS",
+      "RACKS", "SETSX", "REPSX", "BULKS", "SHRED",
+      "FLEXS", "MACRO", "CARBS", "WATER", "STEEL",
+      "HEAVY", "PLATE", "STRAP", "CHALK", "CABLE"
+    ].filter(w => /^[A-Z]{5}$/.test(w) && !["COREA","BARES","SETSX","REPSX","FLEXS"].includes(w));
+
+    const KEY_ROWS = [
+      ["Q","W","E","R","T","Y","U","I","O","P"],
+      ["A","S","D","F","G","H","J","K","L"],
+      ["ENTER","Z","X","C","V","B","N","M","BACK"]
+    ];
+
+    let targetWord = "";
+    let currentRow = 0;
+    let currentGuess = "";
+    let gameOver = false;
+    let wins = 0;
+    let streak = 0;
+    let keyStates = {};
+
+    const boardEl = document.getElementById("board");
+    const keyboardEl = document.getElementById("keyboard");
+    const messageEl = document.getElementById("message");
+    const statsEl = document.getElementById("stats");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function initGame() {
+      targetWord = WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
+      currentRow = 0;
+      currentGuess = "";
+      gameOver = false;
+      keyStates = {};
+      messageEl.textContent = "";
+      buildBoard();
+      buildKeyboard();
+    }
+
+    function buildBoard() {
+      boardEl.innerHTML = "";
+      for (let r = 0; r < 6; r++) {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "row";
+        for (let c = 0; c < 5; c++) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = `tile-${r}-${c}`;
+          rowDiv.appendChild(tile);
+        }
+        boardEl.appendChild(rowDiv);
+      }
+    }
+
+    function buildKeyboard() {
+      keyboardEl.innerHTML = "";
+      KEY_ROWS.forEach(row => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "key-row";
+        row.forEach(label => {
+          const btn = document.createElement("button");
+          btn.textContent = label === "BACK" ? "⌫" : label;
+          btn.className = "key" + ((label === "ENTER" || label === "BACK") ? " wide" : "");
+          btn.id = `key-${label}`;
+          btn.addEventListener("click", () => handleInput(label));
+          rowDiv.appendChild(btn);
+        });
+        keyboardEl.appendChild(rowDiv);
+      });
+    }
+
+    function handleInput(key) {
+      if (gameOver) return;
+      messageEl.textContent = "";
+
+      if (key === "BACK") {
+        if (currentGuess.length > 0) {
+          currentGuess = currentGuess.slice(0, -1);
+          updateActiveRow();
+        }
+      } else if (key === "ENTER") {
+        if (currentGuess.length < 5) {
+          messageEl.textContent = "Need 5 letters!";
+          return;
+        }
+        submitGuess();
+      } else if (/^[A-Z]$/.test(key) && currentGuess.length < 5) {
+        currentGuess += key;
+        updateActiveRow();
+      }
+    }
+
+    function updateActiveRow() {
+      for (let c = 0; c < 5; c++) {
+        const tile = document.getElementById(`tile-${currentRow}-${c}`);
+        tile.textContent = currentGuess[c] || "";
+        tile.classList.toggle("filled", Boolean(currentGuess[c]));
+      }
+    }
+
+    function submitGuess() {
+      const guessArr = currentGuess.split("");
+      const targetArr = targetWord.split("");
+      const result = Array(5).fill("absent");
+
+      // Pass 1: exact matches
+      for (let i = 0; i < 5; i++) {
+        if (guessArr[i] === targetArr[i]) {
+          result[i] = "correct";
+          targetArr[i] = null;
+        }
+      }
+      // Pass 2: present elsewhere
+      for (let i = 0; i < 5; i++) {
+        if (result[i] === "absent") {
+          const foundIdx = targetArr.indexOf(guessArr[i]);
+          if (foundIdx !== -1) {
+            result[i] = "present";
+            targetArr[foundIdx] = null;
+          }
+        }
+      }
+
+      // Color tiles and update keyboard
+      const priority = { absent: 1, present: 2, correct: 3 };
+      for (let i = 0; i < 5; i++) {
+        const tile = document.getElementById(`tile-${currentRow}-${i}`);
+        tile.classList.add(result[i]);
+        const letter = guessArr[i];
+        if (!keyStates[letter] || priority[result[i]] > priority[keyStates[letter]]) {
+          keyStates[letter] = result[i];
+          const keyEl = document.getElementById(`key-${letter}`);
+          if (keyEl) {
+            keyEl.className = "key " + result[i];
+          }
+        }
+      }
+
+      if (currentGuess === targetWord) {
+        wins++;
+        streak++;
+        statsEl.textContent = `Wins: ${wins} | Streak: ${streak}`;
+        messageEl.textContent = `PR unlocked! You got ${targetWord}!`;
+        gameOver = true;
+      } else if (currentRow === 5) {
+        streak = 0;
+        statsEl.textContent = `Wins: ${wins} | Streak: ${streak}`;
+        messageEl.textContent = `Out of reps! The word was ${targetWord}.`;
+        gameOver = true;
+      } else {
+        currentRow++;
+        currentGuess = "";
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toUpperCase();
+      if (k === "BACKSPACE") handleInput("BACK");
+      else if (k === "ENTER") handleInput("ENTER");
+      else if (/^[A-Z]$/.test(k)) handleInput(k);
+    });
+
+    resetBtn.addEventListener("click", initGame);
+    initGame();
+  </script>
+</body>
+</html>

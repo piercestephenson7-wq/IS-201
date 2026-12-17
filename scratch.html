@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron & Discipline | Lifting Scratch Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation Header Div -->
+  <div class="header-bar">
+    <div class="brand-title">IRON &amp; DISCIPLINE</div>
+    <div class="nav-links">
+      <a href="#split">Training Split</a>
+      <a href="#video-section">Technique Video</a>
+      <a href="#tableau-section">Strength Data</a>
+      <a href="app.html" class="highlight-link">Play Gym Wordle</a>
+      <a href="index.html">Back to Résumé</a>
+    </div>
+  </div>
+
+  <!-- Hero Content Div -->
+  <div class="hero-box">
+    <h1>Strength Training &amp; Consistency</h1>
+    <p>
+      Weightlifting isn't just about moving heavier plates—it's about showing up every day, tracking progressive overload, and building discipline that carries over into school, work, and life.
+    </p>
+    <a href="#video-section" class="anchor-btn">Jump to Lifting Video &darr;</a>
+  </div>
+
+  <!-- Main Content Div -->
+  <div class="content-card" id="split">
+    <h2>My Weekly Lifting Split</h2>
+    <p>Here is a simple 3-day push/pull/legs structure with key movements nested inside each training day:</p>
+
+    <!-- Unordered list embedded inside an ordered list -->
+    <ol class="split-list">
+      <li>
+        <strong>Push Day (Chest, Shoulders, Triceps)</strong>
+        <ul>
+          <li>Barbell Bench Press &mdash; 4 sets &times; 6–8 reps</li>
+          <li>Incline Dumbbell Press &mdash; 3 sets &times; 8–10 reps</li>
+          <li>Overhead Shoulder Press &mdash; 3 sets &times; 8–10 reps</li>
+          <li>Cable Tricep Pushdowns &mdash; 3 sets &times; 12 reps</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Pull Day (Back, Biceps)</strong>
+        <ul>
+          <li>Weighted Pull-Ups or Lat Pulldowns &mdash; 4 sets &times; 8 reps</li>
+          <li>Barbell Rows &mdash; 3 sets &times; 8–10 reps</li>
+          <li>Face Pulls &mdash; 3 sets &times; 15 reps</li>
+          <li>Incline Dumbbell Curls &mdash; 3 sets &times; 10–12 reps</li>
+        </ul>
+      </li>
+      <li>
+        <strong>Leg Day (Quads, Hamstrings, Calves)</strong>
+        <ul>
+          <li>Barbell Back Squat &mdash; 4 sets &times; 5–8 reps</li>
+          <li>Romanian Deadlift &mdash; 3 sets &times; 8–10 reps</li>
+          <li>Walking Lunges &mdash; 3 sets &times; 12 steps each leg</li>
+          <li>Standing Calf Raises &mdash; 4 sets &times; 15 reps</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="image-wrapper">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80"
+        alt="Dumbbells and gym floor inside a weightlifting facility"
+        class="gym-photo"
+      />
+      <p class="caption">Consistency with the basics always beats complicated routines.</p>
+    </div>
+  </div>
+
+  <!-- YouTube Video Div -->
+  <div class="content-card" id="video-section">
+    <h2>Squat Form Breakdown</h2>
+    <p>Good technique prevents injuries and helps you lift more over time. <em>(Note: YouTube embeds require hosting online, such as GitHub Pages, to play reliably.)</em></p>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/ultWZbUMPL8"
+        title="How to Squat with Proper Form"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Interactive Tableau Embed Div -->
+  <div class="content-card" id="tableau-section">
+    <h2>Interactive Fitness &amp; Nutrition Data (Tableau Public)</h2>
+    <p>Explore this live, interactive Tableau dashboard comparing global health and physical activity metrics:</p>
+    <div class="tableau-wrapper">
+      <div class="tableauPlaceholder" id="vizFitness" style="position: relative; width: 100%; height: 520px;">
+        <noscript>
+          <a href="#">
+            <img alt="Fitness Dashboard" src="https://public.tableau.com/static/images/WO/WorkoutTracker_16758881236130/WorkoutDashboard/1_rss.png" style="border: none;" />
+          </a>
+        </noscript>
+        <object class="tableauViz" style="display:none; width:100%; height:100%;">
+          <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+          <param name="embed_code_version" value="3" />
+          <param name="site_root" value="" />
+          <param name="name" value="WorkoutTracker_16758881236130/WorkoutDashboard" />
+          <param name="tabs" value="no" />
+          <param name="toolbar" value="yes" />
+          <param name="animate_transition" value="yes" />
+          <param name="display_static_image" value="yes" />
+          <param name="display_spinner" value="yes" />
+          <param name="display_overlay" value="yes" />
+          <param name="display_count" value="yes" />
+          <param name="language" value="en-US" />
+        </object>
+      </div>
+      <script type="text/javascript">
+        var divElement = document.getElementById('vizFitness');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width = '100%';
+        vizElement.style.height = '520px';
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      </script>
+    </div>
+  </div>
+
+  <!-- Footer Div -->
+  <div class="footer-bar">
+    <p>Created from scratch with HTML &amp; CSS &bull; <a href="index.html">Return to Résumé</a> &bull; <a href="app.html">Try Gym Wordle</a></p>
+  </div>
+
+</body>
+</html>
